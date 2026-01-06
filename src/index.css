@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Garantir que o widget Pomodoro sempre fique no topo */
+@layer utilities {
+  .pomodoro-widget {
+    z-index: 2147483647 !important;
+    position: fixed !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Garantir que nenhum modal ou overlay interfira */
+* {
+  isolation: auto;
+}
+
+/* Ajustar z-index de todos os elementos para não conflitarem */
+.modal,
+.overlay,
+[role="dialog"],
+[class*="modal"],
+[class*="overlay"] {
+  z-index: 1000 !important;
+  max-height: 1000;
+}
